@@ -4,10 +4,9 @@ class Solution {
     public int[] solution(int[] progresses, int[] speeds) {
         List<Integer> answer = new ArrayList<>();
         
-        int days = 0;
         for (int i = 0; i < progresses.length; i++) {
             int left = 100 - progresses[i];
-            days += ((left + (speeds[i] - 1)) - days * speeds[i]) / speeds[i];
+            int days = (left + speeds[i] - 1) / speeds[i];
             
             int cnt = 1;
             for (int j = i + 1; j < progresses.length; j++) {
