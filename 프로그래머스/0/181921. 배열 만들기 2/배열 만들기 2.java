@@ -1,41 +1,28 @@
 import java.util.*;
-import java.io.*;
 
 class Solution {
     public int[] solution(int l, int r) {
-        List<String> arr = new ArrayList<>();
-        arr.add("5");
-        
-        for (int i = 0; arr.get(i).length() < 7; i++) {
-            String cur = arr.get(i);
-            arr.add(cur + "0");
-            arr.add(cur + "5");
-        }
-        
         List<Integer> nums = new ArrayList<>();
-        for (String s : arr) {
-            nums.add(Integer.parseInt(s));
-        }
-        Collections.sort(nums);
-        
         List<Integer> answer = new ArrayList<>();
-        for (int n : nums) {
-            if (n < l) {
-                continue;
-            }
-            if (n > r) {
+        
+        nums.add(5);
+        for (int i = 0; i < nums.size(); i++) {
+            int cur = nums.get(i);
+            
+            if (r < cur) {
                 break;
             }
             
-            answer.add(n);
+            if (l <= cur) {
+                answer.add(cur);
+            }
+            
+            nums.add(cur * 10);
+            nums.add(cur * 10 + 5);
         }
         
-        if (answer.isEmpty()) {
-            return new int[]{-1};
-        }
-        
-        return answer.stream()
-            .mapToInt(x -> x)
-            .toArray();
+        return answer.isEmpty()
+            ? new int[]{-1}
+            : answer.stream().mapToInt(x -> x).toArray();
     }
 }
