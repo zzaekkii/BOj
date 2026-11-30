@@ -12,7 +12,7 @@ class Solution {
         int curY = 0;
         int num = 1;
         
-        while (true) {
+        while (num <= n * n) {
             answer[curX][curY] = num++;
             
             int nx = curX + dx[dir];
@@ -24,10 +24,6 @@ class Solution {
             
             nx = curX + dx[dir];
             ny = curY + dy[dir];
-            if (nx < 0 || nx >= n || ny < 0 || ny >= n
-                || answer[nx][ny] != 0) {
-                break;
-            }
             
             curX = nx;
             curY = ny;
